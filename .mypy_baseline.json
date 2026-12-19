@@ -1,5 +1,5 @@
 {
-  "count": 319,
+  "count": 310,
   "errors": [
     {
       "code": "no-any-return",
@@ -10,7 +10,7 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/audit/hashchain_adapter.py",
-      "line": 545,
+      "line": 712,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -28,7 +28,7 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/audit/redis_buffer.py",
-      "line": 1061,
+      "line": 1067,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -130,73 +130,73 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 502,
+      "line": 509,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 514,
+      "line": 521,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 530,
+      "line": 537,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 542,
+      "line": 549,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 576,
+      "line": 583,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 630,
+      "line": 637,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 663,
+      "line": 670,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 755,
+      "line": 762,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 833,
+      "line": 840,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 871,
+      "line": 878,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/cache/redis_adapter.py",
-      "line": 989,
+      "line": 1002,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/celery/beat_schedule.py",
-      "line": 376,
+      "line": 404,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -208,19 +208,19 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/django/models/_abstract_failed_external_request.py",
-      "line": 315,
+      "line": 317,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/django/models/_abstract_failed_operation.py",
-      "line": 608,
+      "line": 613,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/django/models/_abstract_security_incident.py",
-      "line": 257,
+      "line": 258,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -254,6 +254,18 @@
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
+      "code": "attr-defined",
+      "file": "src/baldur/adapters/django/session_adapter.py",
+      "line": 24,
+      "normalized_msg": "\"_\" has no attribute \"_\""
+    },
+    {
+      "code": "attr-defined",
+      "file": "src/baldur/adapters/django/session_adapter.py",
+      "line": 37,
+      "normalized_msg": "\"_\" has no attribute \"_\""
+    },
+    {
       "code": "no-any-return",
       "file": "src/baldur/adapters/django/statistics.py",
       "line": 280,
@@ -274,31 +286,25 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/fastapi/middleware.py",
-      "line": 264,
+      "line": 321,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/health_checker.py",
-      "line": 170,
+      "line": 169,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/adapters/memory/failed_operation.py",
-      "line": 187,
+      "line": 225,
       "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/adapters/memory/failed_operation.py",
-      "line": 310,
-      "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
-    },
-    {
-      "code": "var-annotated",
-      "file": "src/baldur/adapters/memory/failed_operation.py",
-      "line": 401,
+      "line": 348,
       "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
     },
     {
@@ -328,19 +334,19 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/pool/memory_recovery.py",
-      "line": 34,
+      "line": 33,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/pool/memory_recovery.py",
-      "line": 45,
+      "line": 44,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/pool/memory_recovery.py",
-      "line": 51,
+      "line": 50,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -376,43 +382,43 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/queues/rq_adapter.py",
-      "line": 334,
+      "line": 378,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/queues/rq_adapter.py",
-      "line": 569,
+      "line": 613,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/queues/rq_adapter.py",
-      "line": 628,
+      "line": 672,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/queues/rq_adapter.py",
-      "line": 642,
+      "line": 686,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/rate_limit/database_adapter.py",
-      "line": 180,
+      "line": 273,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/rate_limit/memory_adapter.py",
-      "line": 185,
+      "line": 193,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
-      "file": "src/baldur/adapters/rate_limit/redis_adapter.py",
-      "line": 314,
+      "file": "src/baldur/adapters/rate_limit/memory_adapter.py",
+      "line": 221,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -490,7 +496,7 @@
     {
       "code": "var-annotated",
       "file": "src/baldur/adapters/redis/dlq_lifecycle.py",
-      "line": 127,
+      "line": 136,
       "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
     },
     {
@@ -508,145 +514,145 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 104,
+      "line": 139,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 169,
+      "line": 245,
       "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 211,
+      "line": 287,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 214,
+      "line": 290,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 373,
+      "line": 449,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 396,
+      "line": 472,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-redef",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 637,
+      "line": 935,
       "normalized_msg": "Name \"_\" already defined on line N"
     },
     {
       "code": "no-redef",
       "file": "src/baldur/adapters/redis/dlq_query.py",
-      "line": 711,
+      "line": 1009,
       "normalized_msg": "Name \"_\" already defined on line N"
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/redis/event_journal.py",
-      "line": 70,
+      "line": 72,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 781,
+      "line": 994,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 783,
+      "line": 996,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 828,
+      "line": 1041,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 856,
+      "line": 1069,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 858,
+      "line": 1071,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 890,
+      "line": 1103,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 951,
+      "line": 1207,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 975,
+      "line": 1231,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 988,
+      "line": 1244,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 1010,
+      "line": 1266,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/resilient/backend.py",
-      "line": 1087,
+      "line": 1343,
+      "normalized_msg": "Returning Any from function declared to return \"_\""
+    },
+    {
+      "code": "no-any-return",
+      "file": "src/baldur/adapters/resilient/backend.py",
+      "line": 1384,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/sql/base.py",
-      "line": 295,
+      "line": 297,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/adapters/sql/statistics.py",
-      "line": 96,
+      "line": 119,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/api/django/middleware/baldur.py",
-      "line": 679,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/api/django/views/xtest/retry.py",
-      "line": 444,
+      "line": 825,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -658,25 +664,19 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/async_audit_lifecycle.py",
-      "line": 61,
+      "line": 75,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/async_audit_lifecycle.py",
-      "line": 234,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/audit/audit_watchdog.py",
-      "line": 549,
+      "line": 300,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/cascade_auditor/_verification.py",
-      "line": 175,
+      "line": 176,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -694,313 +694,307 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/event_buffer.py",
-      "line": 692,
+      "line": 695,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 90,
+      "line": 92,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 95,
+      "line": 97,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 100,
+      "line": 102,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 105,
+      "line": 107,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 110,
+      "line": 112,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 120,
+      "line": 122,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 125,
+      "line": 127,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 130,
+      "line": 132,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 135,
+      "line": 137,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 140,
+      "line": 142,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 145,
+      "line": 147,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 150,
+      "line": 152,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 155,
+      "line": 157,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 165,
+      "line": 167,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 170,
+      "line": 172,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 175,
+      "line": 177,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 180,
+      "line": 182,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 185,
+      "line": 187,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 190,
+      "line": 192,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 200,
+      "line": 202,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 205,
+      "line": 207,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 215,
+      "line": 217,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 220,
+      "line": 222,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 225,
+      "line": 227,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 230,
+      "line": 232,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 235,
+      "line": 237,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 245,
+      "line": 247,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 255,
+      "line": 257,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 260,
+      "line": 262,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 265,
+      "line": 267,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 275,
+      "line": 277,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 280,
+      "line": 282,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 290,
+      "line": 292,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 295,
+      "line": 297,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 300,
+      "line": 302,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 310,
+      "line": 312,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 315,
+      "line": 317,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 325,
+      "line": 327,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 330,
+      "line": 332,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 335,
+      "line": 337,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 340,
+      "line": 342,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 345,
+      "line": 347,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 350,
+      "line": 352,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 355,
+      "line": 357,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 360,
+      "line": 367,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 370,
+      "line": 372,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 375,
+      "line": 377,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 380,
+      "line": 382,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 385,
+      "line": 387,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/helpers.py",
-      "line": 390,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/audit/helpers.py",
-      "line": 395,
+      "line": 392,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1017,20 +1011,8 @@
     },
     {
       "code": "no-any-return",
-      "file": "src/baldur/audit/integrity/verifier.py",
-      "line": 85,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "var-annotated",
-      "file": "src/baldur/audit/integrity/verifier.py",
-      "line": 94,
-      "normalized_msg": "Need type annotation for \"_\" (hint: \"_\")"
-    },
-    {
-      "code": "no-any-return",
       "file": "src/baldur/audit/masking.py",
-      "line": 264,
+      "line": 273,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1054,13 +1036,13 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/persistence/disk_buffer.py",
-      "line": 559,
+      "line": 580,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/persistence/disk_buffer.py",
-      "line": 578,
+      "line": 599,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1096,13 +1078,13 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/ring_buffer.py",
-      "line": 246,
+      "line": 277,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/audit/ring_buffer.py",
-      "line": 281,
+      "line": 312,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1124,63 +1106,57 @@
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
-      "code": "no-redef",
-      "file": "src/baldur/audit/verify_audit_integrity.py",
-      "line": 45,
-      "normalized_msg": "Name \"_\" already defined (possibly by an import)"
-    },
-    {
-      "code": "no-redef",
-      "file": "src/baldur/audit/verify_audit_integrity.py",
-      "line": 48,
-      "normalized_msg": "Name \"_\" already defined (possibly by an import)"
-    },
-    {
-      "code": "no-redef",
-      "file": "src/baldur/audit/verify_audit_integrity.py",
-      "line": 48,
-      "normalized_msg": "Name \"_\" already defined (possibly by an import)"
-    },
-    {
       "code": "no-any-return",
       "file": "src/baldur/audit/wal/_reader.py",
-      "line": 257,
+      "line": 311,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/bootstrap.py",
-      "line": 2216,
+      "line": 3690,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/bridges/tenacity/policy.py",
-      "line": 415,
+      "line": 629,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "type-var",
       "file": "src/baldur/bridges/tenacity/policy.py",
-      "line": 493,
+      "line": 715,
       "normalized_msg": "Value of type variable \"_\" of \"_\" of \"_\" cannot be \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/bridges/tenacity/policy.py",
-      "line": 493,
+      "line": 715,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/celery_tasks/dlq_tasks.py",
-      "line": 394,
+      "line": 121,
+      "normalized_msg": "Returning Any from function declared to return \"_\""
+    },
+    {
+      "code": "no-any-return",
+      "file": "src/baldur/celery_tasks/dlq_tasks.py",
+      "line": 161,
+      "normalized_msg": "Returning Any from function declared to return \"_\""
+    },
+    {
+      "code": "no-any-return",
+      "file": "src/baldur/celery_tasks/dlq_tasks.py",
+      "line": 970,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/cli/_invoke.py",
-      "line": 75,
+      "line": 169,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1198,19 +1174,19 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/coordination/factory.py",
-      "line": 137,
+      "line": 138,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "assignment",
       "file": "src/baldur/coordination/local_file_elector.py",
-      "line": 260,
+      "line": 261,
       "normalized_msg": "Incompatible types in assignment (expression has type \"_\", variable has type \"_\")"
     },
     {
       "code": "assignment",
       "file": "src/baldur/coordination/local_file_elector.py",
-      "line": 263,
+      "line": 264,
       "normalized_msg": "Incompatible types in assignment (expression has type \"_\", variable has type \"_\")"
     },
     {
@@ -1222,91 +1198,85 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/core/auto_rollback_guard.py",
-      "line": 616,
+      "line": 617,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/backoff.py",
-      "line": 302,
+      "line": 351,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 210,
+      "line": 351,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 221,
+      "line": 487,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 271,
+      "line": 500,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 406,
+      "line": 521,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 434,
+      "line": 532,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/core/state_backend.py",
-      "line": 445,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/core/state_backend.py",
-      "line": 568,
+      "line": 654,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/decorators/domain_tag.py",
-      "line": 325,
+      "line": 331,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/decorators/domain_tag.py",
-      "line": 332,
+      "line": 338,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/decorators/idempotent.py",
-      "line": 322,
+      "line": 334,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/dlq/helpers.py",
-      "line": 115,
+      "line": 193,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/dlq/helpers.py",
-      "line": 122,
+      "line": 200,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/dlq/helpers.py",
-      "line": 129,
+      "line": 207,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1324,31 +1294,31 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/meta/escalation.py",
-      "line": 281,
+      "line": 300,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/meta/state_store.py",
-      "line": 142,
+      "line": 156,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/metrics/recorders/dlq.py",
-      "line": 184,
+      "line": 186,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/models/recovery_session.py",
-      "line": 199,
+      "line": 198,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/models/recovery_session_archive.py",
-      "line": 364,
+      "line": 361,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1372,19 +1342,19 @@
     {
       "code": "var-annotated",
       "file": "src/baldur/protect_facade.py",
-      "line": 223,
+      "line": 248,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/protect_facade.py",
-      "line": 451,
+      "line": 508,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/protect_facade.py",
-      "line": 1595,
+      "line": 1864,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1402,139 +1372,133 @@
     {
       "code": "arg-type",
       "file": "src/baldur/resilience/policies/async_retry.py",
-      "line": 540,
+      "line": 1048,
       "normalized_msg": "Argument 3 to \"_\" of \"_\" has incompatible type \"_\"; expected \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/resilience/policies/async_retry.py",
-      "line": 549,
+      "line": 1057,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "arg-type",
       "file": "src/baldur/resilience/policies/async_retry.py",
-      "line": 553,
+      "line": 1061,
       "normalized_msg": "Argument 3 to \"_\" of \"_\" has incompatible type \"_\"; expected \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/composer.py",
-      "line": 248,
+      "line": 355,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/composer.py",
-      "line": 529,
+      "line": 725,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/resilience/policies/composer.py",
-      "line": 536,
+      "line": 732,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/composer.py",
-      "line": 888,
+      "line": 1104,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/resilience/policies/composer.py",
-      "line": 894,
+      "line": 1110,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/guards/full_stop.py",
-      "line": 122,
+      "line": 125,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/guards/full_stop.py",
-      "line": 163,
+      "line": 166,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 522,
+      "line": 528,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 524,
+      "line": 530,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 525,
+      "line": 531,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 902,
+      "line": 908,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 904,
+      "line": 910,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/hedging.py",
-      "line": 905,
+      "line": 911,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/idempotency.py",
-      "line": 115,
+      "line": 166,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/resilience/policies/idempotency.py",
-      "line": 141,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/resilience/policies/idempotency.py",
-      "line": 389,
+      "line": 193,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/scaling/deadline_context.py",
-      "line": 419,
+      "line": 475,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/scaling/rate_controller.py",
-      "line": 325,
+      "line": 363,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/scaling/traffic_gate.py",
-      "line": 422,
+      "line": 587,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/scaling/traffic_gate.py",
-      "line": 442,
+      "line": 607,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1564,67 +1528,61 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/services/circuit_breaker/blast_radius_integration.py",
-      "line": 168,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/services/circuit_breaker/freeze_mode.py",
-      "line": 127,
+      "line": 164,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "misc",
       "file": "src/baldur/services/circuit_breaker/policy.py",
-      "line": 366,
+      "line": 649,
       "normalized_msg": "Incompatible types in \"_\" (actual type \"_\", expected type \"_\")"
     },
     {
       "code": "misc",
       "file": "src/baldur/services/circuit_breaker/policy.py",
-      "line": 369,
+      "line": 653,
       "normalized_msg": "Incompatible types in \"_\" (actual type \"_\", expected type \"_\")"
     },
     {
       "code": "var-annotated",
       "file": "src/baldur/services/circuit_breaker/policy.py",
-      "line": 413,
+      "line": 711,
       "normalized_msg": "Need type annotation for \"_\""
     },
     {
       "code": "arg-type",
       "file": "src/baldur/services/circuit_breaker/policy.py",
-      "line": 426,
+      "line": 724,
       "normalized_msg": "Argument 1 to \"_\" of \"_\" has incompatible type \"_\"; expected \"_\""
     },
     {
       "code": "return-value",
       "file": "src/baldur/services/circuit_breaker/policy.py",
-      "line": 431,
+      "line": 729,
       "normalized_msg": "Incompatible return value type (got \"_\", expected \"_\")"
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/circuit_breaker/rate_limit_tracker.py",
-      "line": 265,
+      "line": 308,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/circuit_breaker/rate_limit_tracker.py",
-      "line": 275,
+      "line": 318,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/circuit_breaker/rate_limit_tracker.py",
-      "line": 285,
+      "line": 328,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/circuit_breaker/rate_limit_tracker.py",
-      "line": 296,
+      "line": 339,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1636,19 +1594,19 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/services/dashboard_service/service.py",
-      "line": 287,
+      "line": 284,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/event_bus/bus/_emergency_postmortem.py",
-      "line": 384,
+      "line": 382,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/execution_services/config_apply_service.py",
-      "line": 258,
+      "line": 308,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1678,7 +1636,7 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/services/metrics/updaters.py",
-      "line": 94,
+      "line": 196,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1720,79 +1678,67 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/services/precomputed_cache/worker.py",
-      "line": 303,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/services/rate_limit_coordinator/helpers.py",
-      "line": 110,
+      "line": 346,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/regional_emergency/atomic_query.py",
-      "line": 203,
+      "line": 196,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/regional_emergency/atomic_query.py",
-      "line": 212,
+      "line": 205,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/regional_emergency/partition_reconciliation.py",
-      "line": 309,
+      "line": 308,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/regional_emergency/partition_reconciliation.py",
-      "line": 324,
-      "normalized_msg": "Returning Any from function declared to return \"_\""
-    },
-    {
-      "code": "arg-type",
-      "file": "src/baldur/services/replay_service/service.py",
-      "line": 416,
-      "normalized_msg": "Argument \"_\" to \"_\" of \"_\" has incompatible type \"_\"; expected \"_\""
-    },
-    {
-      "code": "no-any-return",
-      "file": "src/baldur/services/replay_service/service.py",
-      "line": 1029,
+      "line": 323,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/replay_service/service.py",
-      "line": 1036,
+      "line": 1424,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/replay_service/service.py",
-      "line": 1043,
+      "line": 1431,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/replay_service/service.py",
-      "line": 1053,
+      "line": 1438,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/replay_service/service.py",
-      "line": 1069,
+      "line": 1448,
+      "normalized_msg": "Returning Any from function declared to return \"_\""
+    },
+    {
+      "code": "no-any-return",
+      "file": "src/baldur/services/replay_service/service.py",
+      "line": 1466,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/services/security/service.py",
-      "line": 669,
+      "line": 673,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1828,19 +1774,19 @@
     {
       "code": "valid-type",
       "file": "src/baldur/settings/drift_monitor.py",
-      "line": 95,
+      "line": 96,
       "normalized_msg": "Function \"_\" is not valid as a type"
     },
     {
       "code": "valid-type",
       "file": "src/baldur/settings/drift_monitor.py",
-      "line": 97,
+      "line": 98,
       "normalized_msg": "Function \"_\" is not valid as a type"
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/settings/event_logging.py",
-      "line": 133,
+      "line": 132,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1882,13 +1828,13 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/tasks/canary_watchdog.py",
-      "line": 444,
+      "line": 493,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/tasks/canary_watchdog.py",
-      "line": 445,
+      "line": 494,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
@@ -1900,13 +1846,13 @@
     {
       "code": "no-any-return",
       "file": "src/baldur/utils/async_logger.py",
-      "line": 230,
+      "line": 223,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
       "code": "no-any-return",
       "file": "src/baldur/utils/async_logger.py",
-      "line": 235,
+      "line": 228,
       "normalized_msg": "Returning Any from function declared to return \"_\""
     },
     {
