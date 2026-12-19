@@ -172,8 +172,12 @@ jobs:
   coverage-gate:
     # The v1.0 per-module coverage gate (scripts/check_v1_coverage_gate.py)
     # measures the 5 OSS launch-surface file targets over the unit suite.
+    # The same run's report is uploaded to Codecov for the README badge.
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write  # Codecov OIDC upload, no stored token
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
@@ -189,9 +193,19 @@ jobs:
             --reruns 1 --reruns-delay 2 \
             --cov=src/baldur \
             --cov-report=term-missing \
-            --cov-report=json:dist/cov-v1.json
+            --cov-report=json:dist/cov-v1.json \
+            --cov-report=xml:dist/coverage.xml
         env:
           DJANGO_SETTINGS_MODULE: tests.testapp.settings
+      - name: Upload coverage to Codecov
+        # Before the gate so the badge still updates when a target dips.
+        # Fork PRs get no OIDC token; the upload then fails without failing CI.
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+        with:
+          use_oidc: true
+          files: dist/coverage.xml
+          disable_search: true
+          fail_ci_if_error: false
       - name: v1.0 per-module coverage gate
         run: python scripts/check_v1_coverage_gate.py dist/cov-v1.json
 
