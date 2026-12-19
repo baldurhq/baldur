@@ -82,9 +82,11 @@ def _otel_native_histograms(otel) -> dict[str, object]:
     """Map OTel metric ``.name`` -> ``_advisory.explicit_bucket_boundaries`` for
     every native OTel histogram instrument on the backend.
 
-    Duck-types on ``_advisory`` (only ``_Histogram`` instruments carry it; OTel
-    counters / observable gauges do not), so a future 7th native histogram
-    auto-enrolls without a test edit (651 D5). Walks the natively-ported families
+    Duck-types on ``_advisory.explicit_bucket_boundaries``, so a future 7th
+    native histogram auto-enrolls without a test edit (651 D5). Before
+    opentelemetry-api 1.46 only ``_Histogram`` instruments carried ``_advisory``;
+    from 1.46 every instrument carries one, and only the histogram's
+    ``_HistogramAdvisory`` has ``explicit_bucket_boundaries``. Walks the natively-ported families
     only — ``retry`` / ``replay`` / ``infra`` (cb / dlq / others reuse Prometheus
     recorders, covered by their own bucket definitions).
     """
@@ -94,7 +96,11 @@ def _otel_native_histograms(otel) -> dict[str, object]:
         for value in vars(recorder).values():
             advisory = getattr(value, "_advisory", None)
             name = getattr(value, "name", None)
-            if advisory is not None and name is not None:
+            if (
+                advisory is not None
+                and name is not None
+                and hasattr(advisory, "explicit_bucket_boundaries")
+            ):
                 native[name] = advisory.explicit_bucket_boundaries
     return native
 
