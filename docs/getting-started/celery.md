@@ -154,6 +154,10 @@ export BALDUR_REDIS_URL=redis://localhost:6379/0
 export BALDUR_ENVIRONMENT=production
 ```
 
+The `redis` extra here is for Baldur's own state. If Redis is also your Celery
+broker, install Celery's extra too: `pip install "celery[redis]"`. Without it the
+worker can stop at startup with `No module named 'packaging'`.
+
 Reading those variables is `baldur.init()`'s job, and steps 3 and 4 each run it
 in every worker for you. If you use neither and rely on `@baldur.protected`
 alone, the [FAQ](../faq.md#what-frameworks-does-it-support) has the one line that
