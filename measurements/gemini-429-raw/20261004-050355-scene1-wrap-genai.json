@@ -1,0 +1,206 @@
+{
+  "arm": "wrap-genai",
+  "env": "811 wheel 1.18.0+local.4a4fc65e",
+  "model": "gemini-3.5-flash-lite",
+  "jobs": 24,
+  "workers": 8,
+  "wall_s": 40.61,
+  "requests": 30,
+  "ok_responses": 23,
+  "responses_429": 7,
+  "other_statuses": [],
+  "first_429_at_s": 1.64,
+  "jobs_done": 23,
+  "jobs_failed": 1,
+  "failure_kinds": [
+    "LLMUnavailableError"
+  ],
+  "failures": {
+    "18": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limited)"
+  },
+  "responses": [
+    [
+      0.75,
+      200
+    ],
+    [
+      0.83,
+      200
+    ],
+    [
+      0.84,
+      200
+    ],
+    [
+      0.86,
+      200
+    ],
+    [
+      0.89,
+      200
+    ],
+    [
+      1.0,
+      200
+    ],
+    [
+      1.0,
+      200
+    ],
+    [
+      1.02,
+      200
+    ],
+    [
+      1.42,
+      200
+    ],
+    [
+      1.47,
+      200
+    ],
+    [
+      1.48,
+      200
+    ],
+    [
+      1.62,
+      200
+    ],
+    [
+      1.64,
+      429
+    ],
+    [
+      1.67,
+      200
+    ],
+    [
+      1.67,
+      200
+    ],
+    [
+      1.73,
+      429
+    ],
+    [
+      1.75,
+      429
+    ],
+    [
+      1.8,
+      200
+    ],
+    [
+      1.81,
+      200
+    ],
+    [
+      1.81,
+      429
+    ],
+    [
+      8.23,
+      429
+    ],
+    [
+      16.78,
+      429
+    ],
+    [
+      32.84,
+      200
+    ],
+    [
+      33.28,
+      429
+    ],
+    [
+      37.88,
+      200
+    ],
+    [
+      38.91,
+      200
+    ],
+    [
+      39.47,
+      200
+    ],
+    [
+      39.94,
+      200
+    ],
+    [
+      40.17,
+      200
+    ],
+    [
+      40.61,
+      200
+    ]
+  ],
+  "hints_429": [
+    [
+      1.64,
+      "44s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.73,
+      "44s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.75,
+      "44s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.81,
+      "44s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      8.23,
+      "37s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      16.78,
+      "29s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      33.28,
+      "12s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ]
+  ],
+  "job_end": {
+    "0": 0.75,
+    "5": 0.83,
+    "7": 0.84,
+    "2": 0.86,
+    "6": 0.89,
+    "1": 1.0,
+    "3": 1.0,
+    "4": 1.02,
+    "8": 1.42,
+    "10": 1.47,
+    "9": 1.48,
+    "12": 1.62,
+    "11": 1.67,
+    "15": 1.67,
+    "14": 1.81,
+    "13": 1.81,
+    "18": 16.78,
+    "21": 32.84,
+    "19": 37.88,
+    "23": 38.91,
+    "16": 39.47,
+    "17": 39.94,
+    "20": 40.17,
+    "22": 40.61
+  }
+}

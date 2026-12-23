@@ -1,0 +1,179 @@
+{
+  "arm": "wrap-openai",
+  "env": "811 wheel 1.18.0+local.4a4fc65e",
+  "model": "gemini-3.5-flash-lite",
+  "jobs": 24,
+  "workers": 8,
+  "wall_s": 85.02,
+  "requests": 23,
+  "ok_responses": 17,
+  "responses_429": 6,
+  "other_statuses": [],
+  "first_429_at_s": 1.64,
+  "jobs_done": 17,
+  "jobs_failed": 7,
+  "failure_kinds": [
+    "LLMUnavailableError"
+  ],
+  "failures": {
+    "19": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limit_deferred)",
+    "20": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limit_deferred)",
+    "16": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limited)",
+    "18": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limit_deferred)",
+    "21": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limited)",
+    "15": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limited)",
+    "17": "LLMUnavailableError: No LLM endpoint answered: llm.generativelanguage_googleapis_com.gemini_3_5_flash_lite (rate_limited)"
+  },
+  "responses": [
+    [
+      0.78,
+      200
+    ],
+    [
+      0.91,
+      200
+    ],
+    [
+      1.02,
+      200
+    ],
+    [
+      1.06,
+      200
+    ],
+    [
+      1.08,
+      200
+    ],
+    [
+      1.09,
+      200
+    ],
+    [
+      1.12,
+      200
+    ],
+    [
+      1.16,
+      200
+    ],
+    [
+      1.44,
+      200
+    ],
+    [
+      1.53,
+      200
+    ],
+    [
+      1.64,
+      429
+    ],
+    [
+      1.69,
+      429
+    ],
+    [
+      1.72,
+      200
+    ],
+    [
+      1.77,
+      200
+    ],
+    [
+      1.78,
+      429
+    ],
+    [
+      1.8,
+      200
+    ],
+    [
+      1.95,
+      200
+    ],
+    [
+      1.98,
+      200
+    ],
+    [
+      8.5,
+      429
+    ],
+    [
+      17.25,
+      429
+    ],
+    [
+      34.08,
+      429
+    ],
+    [
+      84.19,
+      200
+    ],
+    [
+      85.02,
+      200
+    ]
+  ],
+  "hints_429": [
+    [
+      1.64,
+      "58s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.69,
+      "58s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.78,
+      "58s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      8.5,
+      "51s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      17.25,
+      "42s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      34.08,
+      "26s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ]
+  ],
+  "job_end": {
+    "7": 0.8,
+    "2": 0.91,
+    "5": 1.02,
+    "1": 1.06,
+    "0": 1.08,
+    "6": 1.09,
+    "3": 1.12,
+    "4": 1.16,
+    "8": 1.45,
+    "9": 1.53,
+    "12": 1.72,
+    "13": 1.77,
+    "11": 1.8,
+    "10": 1.95,
+    "14": 1.98,
+    "19": 34.75,
+    "20": 35.34,
+    "16": 35.75,
+    "18": 36.08,
+    "21": 36.36,
+    "15": 36.56,
+    "17": 36.77,
+    "22": 84.19,
+    "23": 85.02
+  }
+}

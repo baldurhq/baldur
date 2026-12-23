@@ -1,0 +1,404 @@
+{
+  "arm": "genai-retry",
+  "env": "811 wheel 1.18.0+local.4a4fc65e",
+  "model": "gemini-3.5-flash-lite",
+  "jobs": 24,
+  "workers": 8,
+  "wall_s": 20.56,
+  "requests": 50,
+  "ok_responses": 20,
+  "responses_429": 30,
+  "other_statuses": [],
+  "first_429_at_s": 1.62,
+  "jobs_done": 20,
+  "jobs_failed": 4,
+  "failure_kinds": [
+    "ClientError"
+  ],
+  "failures": {
+    "15": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev",
+    "19": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev",
+    "21": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev",
+    "20": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev"
+  },
+  "responses": [
+    [
+      0.78,
+      200
+    ],
+    [
+      0.8,
+      200
+    ],
+    [
+      0.92,
+      200
+    ],
+    [
+      0.94,
+      200
+    ],
+    [
+      0.95,
+      200
+    ],
+    [
+      0.95,
+      200
+    ],
+    [
+      1.2,
+      200
+    ],
+    [
+      1.31,
+      200
+    ],
+    [
+      1.48,
+      200
+    ],
+    [
+      1.59,
+      200
+    ],
+    [
+      1.59,
+      200
+    ],
+    [
+      1.62,
+      429
+    ],
+    [
+      1.62,
+      200
+    ],
+    [
+      1.62,
+      200
+    ],
+    [
+      1.81,
+      200
+    ],
+    [
+      1.86,
+      429
+    ],
+    [
+      1.88,
+      429
+    ],
+    [
+      1.88,
+      429
+    ],
+    [
+      1.91,
+      200
+    ],
+    [
+      2.08,
+      429
+    ],
+    [
+      2.09,
+      429
+    ],
+    [
+      2.14,
+      200
+    ],
+    [
+      2.23,
+      200
+    ],
+    [
+      2.38,
+      429
+    ],
+    [
+      3.14,
+      429
+    ],
+    [
+      3.23,
+      429
+    ],
+    [
+      3.55,
+      429
+    ],
+    [
+      3.66,
+      429
+    ],
+    [
+      3.86,
+      429
+    ],
+    [
+      3.86,
+      429
+    ],
+    [
+      3.97,
+      429
+    ],
+    [
+      5.7,
+      429
+    ],
+    [
+      5.89,
+      429
+    ],
+    [
+      6.41,
+      429
+    ],
+    [
+      6.62,
+      429
+    ],
+    [
+      6.62,
+      429
+    ],
+    [
+      7.02,
+      429
+    ],
+    [
+      7.2,
+      200
+    ],
+    [
+      10.45,
+      429
+    ],
+    [
+      10.83,
+      429
+    ],
+    [
+      11.02,
+      429
+    ],
+    [
+      11.5,
+      429
+    ],
+    [
+      11.5,
+      429
+    ],
+    [
+      11.78,
+      429
+    ],
+    [
+      18.88,
+      429
+    ],
+    [
+      19.45,
+      429
+    ],
+    [
+      19.7,
+      200
+    ],
+    [
+      20.31,
+      429
+    ],
+    [
+      20.5,
+      200
+    ],
+    [
+      20.56,
+      429
+    ]
+  ],
+  "hints_429": [
+    [
+      1.62,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.86,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.88,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      1.88,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      2.08,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      2.09,
+      "10s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      2.38,
+      "9s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.14,
+      "9s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.23,
+      "9s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.55,
+      "8s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.66,
+      "8s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.86,
+      "8s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.86,
+      "8s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      3.97,
+      "8s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      5.7,
+      "6s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      5.89,
+      "6s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      6.41,
+      "5s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      6.62,
+      "5s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      6.62,
+      "5s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      7.02,
+      "5s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      10.45,
+      "1s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      10.83,
+      "1s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      11.02,
+      "1s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      11.5,
+      "0s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      11.5,
+      "0s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      11.78,
+      "0s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      18.88,
+      "53s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      19.45,
+      "52s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      20.31,
+      "51s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ],
+    [
+      20.56,
+      "51s",
+      "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+    ]
+  ],
+  "job_end": {
+    "4": 0.8,
+    "7": 0.8,
+    "5": 0.92,
+    "6": 0.95,
+    "2": 0.95,
+    "0": 0.95,
+    "1": 1.2,
+    "3": 1.31,
+    "9": 1.48,
+    "12": 1.59,
+    "11": 1.59,
+    "8": 1.62,
+    "13": 1.62,
+    "10": 1.81,
+    "14": 1.91,
+    "16": 2.14,
+    "17": 2.23,
+    "23": 7.2,
+    "15": 18.88,
+    "19": 19.45,
+    "18": 19.7,
+    "21": 20.31,
+    "22": 20.5,
+    "20": 20.56
+  }
+}
