@@ -10,7 +10,7 @@
 
 **English** | [한국어](https://github.com/baldurhq/baldur/blob/main/README.ko.md)
 
-> **Early access — feedback wanted.** Trying Baldur on a real service? If anything gets in your way — installing, the docs, behavior you didn't expect — tell us in [Discussions](https://github.com/baldurhq/baldur/discussions) or [open an issue](https://github.com/baldurhq/baldur/issues/new/choose).
+> **Maintenance only (since December 2026).** Bug and security fixes continue; no new features are planned. If something breaks, [open an issue](https://github.com/baldurhq/baldur/issues/new/choose).
 
 **An API you depend on goes down for an hour. What happens to your app?**
 
@@ -269,17 +269,15 @@ retention), a hash-chained [audit trail](https://baldur.sh/concepts/pro/audit/),
 See the full [OSS vs PRO capability matrix](https://baldur.sh/concepts/oss-vs-pro/) and
 [pricing](https://baldur.sh/pricing/).
 
-## Early access
+## Project status
 
-Baldur is in early access: the API is stable and the core is tested under
-sustained load with Sentinel failover, but the project is young — minor
-releases may still ship breaking changes, always with a changelog entry. It is
-looking for a small number of teams already running a Python service in
-production to work with directly. If that is you, the details and how to reach
-me are in [Discussions](https://github.com/baldurhq/baldur/discussions).
+Baldur is maintenance only: bug and security fixes continue, and no new
+features are planned. The API is stable and the core is tested under sustained
+load with Sentinel failover. Minor releases may still carry breaking changes,
+always with a changelog entry.
 
-How the project got here — including why it was nearly shelved in September
-2026: [retrospective (Korean)](https://github.com/baldurhq/baldur/blob/main/POSTMORTEM.ko.md).
+I built it alone and it did not find users. How that happened, and what was
+worth keeping: [retrospective (Korean)](https://github.com/baldurhq/baldur/blob/main/POSTMORTEM.ko.md).
 
 ## License
 

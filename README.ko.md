@@ -10,12 +10,12 @@
 
 [English](https://github.com/baldurhq/baldur/blob/main/README.md) | **한국어**
 
-> **초기 사용자 피드백을 받고 있습니다.** 실제 서비스에 붙여 보다가 설치·문서·예상과 다른 동작 등 막히는 곳이 있으면 [Discussions](https://github.com/baldurhq/baldur/discussions)나 [이슈](https://github.com/baldurhq/baldur/issues/new/choose)로 알려 주세요.
+> **유지보수만 합니다(2026년 12월부터).** 버그와 보안 문제는 계속 고치고, 새 기능은 만들지 않습니다. 문제가 있으면 [이슈](https://github.com/baldurhq/baldur/issues/new/choose)로 알려 주세요.
 
 **여러분이 기대고 있는 외부 API가 한 시간 동안 죽으면, 여러분의 앱에는 무슨 일이 생기나요?**
 
 요청은 타임아웃까지 매달려 있고, 워커는 전부 차 버리고, 그 한 시간 동안 실패한
-작업은 사라집니다. OpenAI든, 결제 제공자든, 이메일 서비스든 — Baldur는 이 세
+작업은 사라집니다. OpenAI든, 결제 제공자든, 이메일 서비스든, Baldur는 이 세
 가지를 데코레이터 하나로 해결합니다. 온콜 담당자가 따로 없는 Python 서비스를
 위해서요.
 
@@ -43,24 +43,24 @@ Redis도, Docker도, 설정도 없이 시작합니다. 저 두 줄은 멀티 프
 
 - **워커들이 함께 물러섭니다.** 429나 "과부하" 응답이 오면 모든 워커가 공유하는
   대기가 하나 걸리고, 그 길이는 제공자가 요청한 시간 이상입니다. 첫 워커만 거절당하고
-  나머지는 기다립니다 — 워커마다 따로 한도를 부딪쳐 알아내지 않습니다. 제공자가
+  나머지는 기다리므로, 워커마다 따로 한도를 부딪쳐 알아내지 않습니다. 제공자가
   거절한 요청(400, 422)은 재시도하지 않습니다.
 - **앱은 계속 응답합니다.** 매달린 요청은 60초 상한에서 실패로 바뀌고, 서킷
-  브레이커가 열리며, 호출은 즉시 실패합니다 — 느려진 제공자 하나가 워커 전체를
+  브레이커가 열리며, 호출은 즉시 실패합니다. 그래서 느려진 제공자 하나가 워커 전체를
   끌고 내려가지 않습니다. wrap에 `fallbacks=[...]`를 주면 호출이 다음 엔드포인트로
   넘어갑니다(OpenAI SDK, Anthropic SDK, google-genai).
 - **실패한 작업은 사라지지 않고 보관됩니다.** 끝내 실패한 호출은 전부 인자와
   함께 포착되어 내장 콘솔(`http://127.0.0.1:9090/`)에 목록으로 남습니다.
   프레임워크 없이 쓰는 파이썬 프로세스에서는 시작할 때 `baldur.init()`을 한 번
-  호출해야 콘솔이 뜹니다. Django·FastAPI·Flask 연동은 이 호출을 알아서 해 줍니다.
+  호출해야 콘솔이 뜹니다. Django, FastAPI, Flask 연동은 이 호출을 알아서 해 줍니다.
 - **그리고 돌아옵니다.** `replay=True`면 Baldur가 보관된 작업을 저장된 인자로
   다시 실행합니다. 콘솔에서 클릭 한 번으로, 또는 제공자가 복구되어 그 작업의
-  브레이커가 닫히는 순간 자동으로 — 재실행은 Celery 워커가 돌립니다.
+  브레이커가 닫히는 순간 자동으로 실행됩니다. 재실행은 Celery 워커가 돌립니다.
 
-실제 `openai` SDK와 로컬 가짜 제공자로 직접 보세요 — 호출 한도, 이어서 장애,
-그리고 보관된 작업 전부의 재실행:
+실제 `openai` SDK와 로컬 가짜 제공자로 직접 보세요. 호출 한도, 이어서 장애,
+그리고 보관된 작업 전부의 재실행 순서로 진행됩니다.
 
-![터미널 데모: 워커 8개가 LLM 제공자의 429(retry-after 5)를 만납니다 — SDK 자체 재시도로는 대기 시간 안에 요청 8건이 제공자에 도착하고, baldur.llm.wrap을 거치면 1건입니다. 이어서 제공자가 503을 돌려주자 작업 12건이 인자와 함께 보관되고, 제공자가 복구되어 브레이커가 닫히면 12건 모두 자동으로 다시 실행됩니다. 유실 0건.](https://raw.githubusercontent.com/baldurhq/baldur/main/.github/assets/demo-llm-outage.gif)
+![터미널 데모: 워커 8개가 LLM 제공자의 429(retry-after 5)를 만납니다. SDK 자체 재시도로는 대기 시간 안에 요청 8건이 제공자에 도착하고, baldur.llm.wrap을 거치면 1건입니다. 이어서 제공자가 503을 반환하자 작업 12건이 인자와 함께 보관되고, 제공자가 복구되어 브레이커가 닫히면 12건 모두 자동으로 다시 실행됩니다. 유실 0건.](https://raw.githubusercontent.com/baldurhq/baldur/main/.github/assets/demo-llm-outage.gif)
 
 *실제 실행을 실제 시간 그대로 녹화했습니다. 직접 재현해 보세요:*
 
@@ -80,7 +80,7 @@ python -m baldur.scripts.demo_llm_outage
 
 **Baldur가 고장 나면 내 호출도 실패하나요?** 아닙니다. 실패한 작업을 보관하다가
 오류가 나는 식으로 Baldur 자체 기록 작업이 실패하면 로그로만 남고, 호출은 원래
-결과를 돌려주거나 원래 오류를 던집니다. Redis에 연결할 수 없으면 호출은 각
+결과를 반환하거나 원래 오류를 던집니다. Redis에 연결할 수 없으면 호출은 각
 프로세스의 자체 상태로 계속 돌고, Redis가 돌아올 때까지 워커들이 429 대기와
 브레이커를 공유하지 못할 뿐입니다. 예외가 하나 있고 의도된 동작입니다.
 `idempotency_key=`를 단 호출은 두 번 실행을 막아 주는 공유 기록 없이 실행하는
@@ -96,9 +96,9 @@ python -m baldur.scripts.demo_llm_outage
 Django, FastAPI, Flask, Celery 어댑터가 들어 있습니다.
 
 **SDK의 재시도를 이미 쓰고 있나요?** 데코레이터를 씌운 호출이라면 그대로 두세요.
-Baldur는 재시도를 대체하지 않습니다 — 재시도가 못 하는 것을 더합니다. 장애 하나에
+Baldur는 재시도를 대체하지 않고, 재시도가 못 하는 것을 더합니다. 장애 하나에
 모든 요청이 재시도 비용을 치르지 않게 하는 브레이커, 호출자가 기다리는 시간의
-단일 상한, 폴백, 그리고 어떤 재시도 라이브러리도 주지 않는 포착·재실행.
+단일 상한, 폴백, 그리고 어떤 재시도 라이브러리도 주지 않는 포착과 재실행.
 `baldur.llm.wrap` 클라이언트만은 예외입니다. 거기서는 조율된 재시도 하나가 SDK의
 재시도를 대신하므로, 클라이언트 사본에서 SDK 자체 재시도를 끕니다.
 
@@ -120,7 +120,7 @@ pip install baldur[prometheus]     # Prometheus 메트릭
 
 ## 같은 데코레이터, 어떤 의존성이든
 
-결제 게이트웨이, 데이터베이스, 이메일 제공자 — 호출부는 전혀 바뀌지 않습니다.
+결제 게이트웨이, 데이터베이스, 이메일 제공자, 어디에 써도 호출부는 전혀 바뀌지 않습니다.
 
 ```python
 @baldur.protected("charge-customer", dlq=True)
@@ -135,13 +135,13 @@ def charge(order_id: str, amount_cents: int) -> dict:
 표시됩니다. 결제를 두 번 실행하면 두 번 청구될 수 있으므로, 보관된 결제는 사용자가
 정한 방식으로만 돌아옵니다. `charge-customer`에 어떤 결제가 다시 실행해도
 안전한지 판단하는 재실행 핸들러를 등록하면, 콘솔에서 클릭 한 번으로, 또는 허용한
-실패 유형에 한해 브레이커가 닫힐 때 자동으로 재실행됩니다 — 아래 데모가 바로
+실패 유형에 한해 브레이커가 닫힐 때 자동으로 재실행됩니다. 아래 데모가 바로
 그렇게 합니다. 두 번 실행해도 괜찮은 작업이라면 `replay=True`만으로 핸들러 없이
 됩니다. (재실행은 나가는 길에 실패한 작업을 위한 것이지, 비즈니스 상의 거절이나
-고객이 이미 떠나버린 결제를 위한 것이 아닙니다 —
-[그 경계가 어디인지](https://baldur.sh/concepts/foundations/dlq-replay/).)
+고객이 이미 떠나버린 결제를 위한 것이 아닙니다.
+[그 경계가 어디인지](https://baldur.sh/concepts/foundations/dlq-replay/) 참고.)
 
-![터미널 데모: 트래픽이 흐르는 중에 결제 게이트웨이가 응답 불능이 되고 결제 1,000건이 들어옵니다 — 5건은 게이트웨이까지 가서 실패하고, 브레이커가 열려 나머지 995건을 그 자리에서 거절하며, 1,000건이 전부 포착되어 복구 시점에 데모의 재실행 핸들러를 통해 10번에 나눠 1,000건이 전부 재실행됩니다. 유실 0건.](https://raw.githubusercontent.com/baldurhq/baldur/main/.github/assets/demo-payment-outage.gif)
+![터미널 데모: 트래픽이 흐르는 중에 결제 게이트웨이가 응답 불능이 되고 결제 1,000건이 들어옵니다. 5건은 게이트웨이까지 가서 실패하고, 브레이커가 열려 나머지 995건을 그 자리에서 거절하며, 1,000건이 전부 포착되어 복구 시점에 데모의 재실행 핸들러를 통해 10번에 나눠 1,000건이 전부 재실행됩니다. 유실 0건.](https://raw.githubusercontent.com/baldurhq/baldur/main/.github/assets/demo-payment-outage.gif)
 
 *결제 데모입니다. 트래픽이 흐르는 중에 게이트웨이가 응답 불능이 되고 결제
 1,000건이 들어옵니다. 5건은 게이트웨이까지 가서 실패하고, 열린 브레이커가 나머지
@@ -171,17 +171,17 @@ def summarize(doc_id: str) -> str:
 ```
 
 **여기 없는 것에 주목하세요: `retry=`.** 여러분의 SDK는 이미 재시도하고 있을
-가능성이 큽니다 — `anthropic`과 `openai`는 백오프와 함께 2회 시도가 기본이고,
-boto3에는 적응형 모드가 있습니다 — 그리고 범용 래퍼보다 더 잘 재시도합니다.
+가능성이 큽니다. `anthropic`과 `openai`는 백오프와 함께 2회 시도가 기본이고,
+boto3에는 적응형 모드가 있습니다. 그리고 범용 래퍼보다 더 잘 재시도합니다.
 어떤 상태 코드가 한 번 더 시도할 가치가 있는지 알고 `retry-after`를 존중하기
-때문입니다. 그건 그대로 두세요. 어떤 SDK도 주지 않는 건 나머지입니다. 브레이커 —
+때문입니다. 그건 그대로 두세요. 어떤 SDK도 주지 않는 건 나머지입니다. 브레이커는
 제공자 장애가 났을 때 *모든* 요청이 재시도 비용을 다 치르고 나서야 실패하는 일을
-막아줍니다. 재시도까지 포함해 호출자가 기다리는 시간에 대한 단일 상한 — SDK 자체의
+막아줍니다. 재시도까지 포함해 호출자가 기다리는 시간에 대한 단일 상한도 있습니다. SDK 자체의
 최악 경우는 `timeout × (max_retries + 1)`이고, `anthropic` 기본값이면 30분입니다.
 그리고 폴백, 그리고 SDK가 볼 수 없는 작업 재전달에서도 살아남는 중복 제거 키.
 `retry=True`는 스스로 재시도하지 않는 호출을 위해 준비되어 있습니다.
 
-동기·비동기 호출 가능 객체를 모두 지원합니다 — 데코레이터가 코루틴 함수를
+동기와 비동기 호출 가능 객체를 모두 지원하며, 데코레이터가 코루틴 함수를
 자동으로 감지합니다.
 
 ## 기본 제공 기능 (OSS, Apache-2.0)
@@ -197,7 +197,7 @@ boto3에는 적응형 모드가 있습니다 — 그리고 범용 래퍼보다 �
 | [헬스 체크](https://baldur.sh/concepts/oss/health-check/) | 실제 의존성 상태를 반영하는 liveness/readiness |
 | [우아한 종료](https://baldur.sh/concepts/oss/graceful-shutdown/) | 재시작과 배포 시 처리 중이던 작업을 깔끔하게 비웁니다 |
 | [메트릭](https://baldur.sh/concepts/oss/metrics/) | Prometheus와 OpenTelemetry, 기본으로 방출 |
-| [시스템 제어](https://baldur.sh/concepts/oss/system-control/) | Baldur 자동화에 대한 즉시 킬 스위치와 드라이런 모드 — 재배포 불필요 |
+| [시스템 제어](https://baldur.sh/concepts/oss/system-control/) | Baldur 자동화에 대한 즉시 킬 스위치와 드라이런 모드(재배포 불필요) |
 | [웹 콘솔](https://baldur.sh/concepts/foundations/web-console/) | 내장 운영 콘솔: 실시간 브레이커 상태, 제어, 복구 |
 | [사전 계산 캐시](https://baldur.sh/concepts/oss/precomputed-cache/) | 헬스/상태 엔드포인트가 예열된 캐시에서 응답하므로, 끊임없는 프로빙도 비용이 낮게 유지됩니다 |
 
@@ -212,12 +212,12 @@ Django 앱(데모 하네스가 트래픽을 넣는 상황을 녹화)이 21초 �
 
 전체 문서는 **<https://baldur.sh>** 에 있습니다.
 
-- [What is Baldur?](https://baldur.sh/what-is-baldur/) — 어떤 문제를 어떻게 푸는지
-- 시작하기: [Django](https://baldur.sh/getting-started/django/) ·
-  [FastAPI](https://baldur.sh/getting-started/fastapi/) ·
-  [Flask](https://baldur.sh/getting-started/flask/) ·
+- [What is Baldur?](https://baldur.sh/what-is-baldur/): 어떤 문제를 어떻게 푸는지
+- 시작하기: [Django](https://baldur.sh/getting-started/django/),
+  [FastAPI](https://baldur.sh/getting-started/fastapi/),
+  [Flask](https://baldur.sh/getting-started/flask/),
   [Celery](https://baldur.sh/getting-started/celery/)
-- [개념 가이드](https://baldur.sh) — 기능당 한 페이지, 이 README 전반에서 링크
+- [개념 가이드](https://baldur.sh): 기능당 한 페이지, 이 README 전반에서 링크
 - [API 레퍼런스](https://baldur.sh/reference/)
 - [문제 해결](https://baldur.sh/troubleshooting/)
 - [호환성](https://baldur.sh/compatibility/)
@@ -225,7 +225,7 @@ Django 앱(데모 하네스가 트래픽을 넣는 상황을 녹화)이 21초 �
 ## AI 어시스턴트와 함께 쓰기
 
 AI 코딩 어시스턴트(Claude Code, Cursor, Copilot, Codex)로 개발하고 계신가요?
-저장소에서 `baldur init-ai`를 실행하면 `AGENTS.md`(Cursor·Copilot·Codex가 읽습니다)와
+저장소에서 `baldur init-ai`를 실행하면 `AGENTS.md`(Cursor, Copilot, Codex가 읽습니다)와
 그것을 임포트하는 Claude Code용 `CLAUDE.md`가 생성됩니다. 이 둘이 함께 어시스턴트에게
 서킷 브레이커를 직접 구현하는 대신 `@baldur.protected("name")`을 쓰도록 가르칩니다.
 [AI 어시스턴트와 함께 쓰기](https://baldur.sh/getting-started/ai-assistants/)를 참고하세요.
@@ -234,19 +234,19 @@ AI 코딩 어시스턴트(Claude Code, Cursor, Copilot, Codex)로 개발하고 �
 
 | 구성 요소 | 최소 버전 | CI 테스트 대상 |
 |-----------|-----------|----------------|
-| Python | 3.11 | 3.11 · 3.12 · 3.13 |
-| Django | 4.2 | 4.2 LTS · 5.2 LTS · 6.0 |
+| Python | 3.11 | 3.11, 3.12, 3.13 |
+| Django | 4.2 | 4.2 LTS, 5.2 LTS, 6.0 |
 | FastAPI | 0.100 | 최소 버전 이상 최신 (스모크) |
 | Flask | 2.3 | 최소 버전 이상 최신 (스모크) |
 | Celery | 5.3 | 5.4 |
-| Redis 서버 | — | 7.x |
+| Redis 서버 | - | 7.x |
 
 전체 매트릭스와 Python × Django 테스트 그리드, 버전 지원 정책은
 [호환성](https://baldur.sh/compatibility/)을 참고하세요.
 
 ## 플릿 규모로 운영하시나요?
 
-Baldur PRO는 동일한 API 위에 플릿 단위 운영을 위한 기계 장치를 더합니다 — 코어의
+Baldur PRO는 동일한 API 위에 플릿 단위 운영을 위한 기계 장치를 더합니다. 코어의
 어떤 것도 라이선스가 바뀌거나 대체되지 않습니다.
 [대규모 DLQ](https://baldur.sh/concepts/foundations/dlq-replay/)(콘솔에서의 일괄 재실행,
 성공률 기반 속도 조절, 아카이브/삭제 보존 정책),
@@ -261,27 +261,24 @@ Baldur PRO는 동일한 API 위에 플릿 단위 운영을 위한 기계 장치�
 [OSS vs PRO 기능 비교표](https://baldur.sh/concepts/oss-vs-pro/)와
 [가격](https://baldur.sh/pricing/)을 확인해 보세요.
 
-## 얼리 액세스
+## 프로젝트 상태
 
-Baldur는 얼리 액세스 단계입니다. API는 안정적이고 코어는 Sentinel 페일오버를 포함한
-지속 부하 테스트를 거쳤지만, 프로젝트 자체가 아직 어립니다 — 마이너 릴리스에도
-호환성이 깨지는 변경이 들어갈 수 있으며, 그럴 때는 언제나 체인지로그 항목이 함께
-갑니다. 지금은 이미 Python 서비스를 프로덕션에서 운영 중인 소수의 팀과 직접 협업할
-상대를 찾고 있습니다. 해당되신다면 자세한 내용과 연락 방법이
-[Discussions](https://github.com/baldurhq/baldur/discussions)에 있습니다.
+Baldur는 유지보수만 합니다. 버그와 보안 문제는 계속 고치고, 새 기능은 만들지 않습니다.
+API는 안정적이고 코어는 Sentinel 페일오버를 포함한 지속 부하 테스트를 거쳤습니다.
+마이너 릴리스에서도 호환성이 깨지는 변경이 있을 수 있고, 그때는 체인지로그에 적습니다.
 
-여기까지 온 과정과 2026년 9월에 접을 뻔했던 이유는 [회고](https://github.com/baldurhq/baldur/blob/main/POSTMORTEM.ko.md)에
-있습니다.
+혼자 만들었고, 사용자는 얻지 못했습니다. 그 이유와 남은 것은
+[회고](https://github.com/baldurhq/baldur/blob/main/POSTMORTEM.ko.md)에 있습니다.
 
 ## 라이선스
 
-Baldur는 Apache License 2.0으로 배포됩니다 — [LICENSE](https://github.com/baldurhq/baldur/blob/main/LICENSE)와
+Baldur는 Apache License 2.0으로 배포됩니다. [LICENSE](https://github.com/baldurhq/baldur/blob/main/LICENSE)와
 [NOTICE](https://github.com/baldurhq/baldur/blob/main/NOTICE)를 참고하세요.
 
 ## 기여하기
 
 Apache License 2.0 아래에서의 기여를 환영합니다. 풀 리퀘스트는 사인오프 기반
-[DCO](https://developercertificate.org/) 흐름으로 받습니다 — 전체 모델은
+[DCO](https://developercertificate.org/) 흐름으로 받습니다. 전체 모델은
 [CONTRIBUTING.md](https://github.com/baldurhq/baldur/blob/main/CONTRIBUTING.md)를 참고하세요.
 
 - **아이디어, 또는 만드신 것 자랑** →

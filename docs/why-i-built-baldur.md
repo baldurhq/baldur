@@ -128,7 +128,8 @@ chain, in memory, with no network in the path.
   tell you about. What I can point at is the test suite, the architecture gates
   that run on every commit, and the [measured
   envelope](concepts/foundations/resource-budget.md) with its methodology.
-- **It is early access.** The API surface is stable, but a minor version can
+- **It is maintenance only.** Bug and security fixes continue, and no new
+  features are planned. The API surface is stable, but a minor version can
   still carry a breaking change, with a changelog entry.
 - **It runs in a single region.** Redis Sentinel covers high availability
   within that region; anything wider than one region is out of scope.

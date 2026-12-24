@@ -23,8 +23,9 @@ on the [resource budget](concepts/foundations/resource-budget.md) page with
 methodology and raw numbers — we publish only what we have measured, and
 label everything else a target.
 
-That said, Baldur is in early access. The API surface is stable, but minor
-versions may include breaking changes (with a changelog entry). If you are
+That said, Baldur is maintenance only: bug and security fixes continue, and
+no new features are planned. The API surface is stable, but minor versions
+may include breaking changes (with a changelog entry). If you are
 evaluating for a critical path, start with a single `@baldur.protected`
 endpoint and expand from there.
 
