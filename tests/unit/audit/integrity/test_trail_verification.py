@@ -1051,14 +1051,13 @@ def _relinked(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 class TestStdlibWrittenRowBehavior:
-    """Rows parse with the hash's own serializer, not the fast parser."""
+    """Rows parse with the hash's own serializer."""
 
     def test_stdlib_written_row_with_nan_and_big_integer_verifies_intact(
         self, tmp_path
     ):
-        # Given an entry written without the fast-json extra: the stdlib writes
-        # NaN, and keeps an integer above 2**64 exact
-        orjson = pytest.importorskip("orjson")
+        # Given an entry holding NaN and an integer above 2**64, which the
+        # stdlib writes and reads back exactly
         row = _signed(1, GENESIS_HASH, event="stdlib")
         row["ratio"] = float("nan")
         row["big"] = 2**65 + 1
@@ -1067,10 +1066,8 @@ class TestStdlibWrittenRowBehavior:
         line = json.dumps(row)
         path = tmp_path / "audit_2026-09-28.jsonl"
         path.write_text(line + "\n", encoding="utf-8")
-        with pytest.raises(orjson.JSONDecodeError):
-            orjson.loads(line)  # the fast parser cannot read this line at all
 
-        # When the trail is read with orjson installed
+        # When the trail is read
         trails = TrailSet(key=_KEY)
         list(trails.read_file(path))
         (report,) = trails.reports()

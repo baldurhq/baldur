@@ -8,22 +8,24 @@ Test classes:
     TestFastCanonicalDumpsContract — deterministic output, golden values, stdlib-only
     TestFastDumpsPrettyBehavior  — indented output
     TestFastLoadsBehavior        — bytes/str input, error compatibility
-    TestOrjsonJsonEquivalence    — CI regression gate for orjson↔stdlib byte parity
+    TestStoredFormatContract     — bytes already in Redis and on disk stay readable
+    TestOrjsonIsNotUsed          — an installed orjson never handles stored data
     TestGoldenValues             — hash stability gate with hardcoded expected bytes
 """
 
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import uuid
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from enum import Enum
-from unittest.mock import patch
 
 import pytest
 
 from baldur.utils.serialization import (
-    FAST_JSON_AVAILABLE,
     fast_canonical_dumps,
     fast_dumps,
     fast_dumps_pretty,
@@ -233,27 +235,6 @@ class TestFastCanonicalDumpsContract:
         data = {"event": "config_change", "ts": "2026-01-15T10:30:00Z", "seq": 42}
         assert fast_canonical_dumps(data, default=str) == canonical_json_bytes(data)
 
-    def test_always_uses_stdlib_not_orjson(self):
-        """fast_canonical_dumps must use stdlib json.dumps even when orjson is available."""
-        if not FAST_JSON_AVAILABLE:
-            pytest.skip("orjson not installed — stdlib-only test not meaningful")
-
-        import orjson
-
-        original_dumps = orjson.dumps
-        call_tracker = {"called": False}
-
-        def tracked_dumps(*args, **kwargs):
-            call_tracker["called"] = True
-            return original_dumps(*args, **kwargs)
-
-        with patch.object(orjson, "dumps", side_effect=tracked_dumps):
-            fast_canonical_dumps({"a": 1, "b": 2})
-
-        assert call_tracker["called"] is False, (
-            "fast_canonical_dumps must NOT call orjson.dumps"
-        )
-
 
 # ---------------------------------------------------------------------------
 # TestFastDumpsPretty
@@ -330,87 +311,70 @@ class TestFastLoadsBehavior:
 
 
 # ---------------------------------------------------------------------------
-# TestOrjsonJsonEquivalence — CI regression gate
+# Stored format and backend
 # ---------------------------------------------------------------------------
 
 
-class TestOrjsonJsonEquivalenceBehavior:
-    """Verify orjson and stdlib json produce identical bytes.
+@dataclass
+class _Point:
+    x: int
+    _cache: int = 0
 
-    CI regression gate — catches orjson version upgrade regressions.
-    These tests compare serialization output between the two backends
-    for types used in hot-path serialization.
-    """
 
-    @staticmethod
-    def _stdlib_compact(obj: object) -> bytes:
-        """Reference stdlib compact serialization."""
-        return json.dumps(
-            obj,
-            separators=(",", ":"),
-            ensure_ascii=False,
-        ).encode("utf-8")
+class TestOrjsonIsNotUsed:
+    """orjson has unpatched vulnerabilities, so stored data must not reach it."""
 
-    @pytest.mark.skipif(
-        not FAST_JSON_AVAILABLE,
-        reason="orjson not installed",
+    def test_installed_orjson_is_never_imported(self):
+        code = (
+            "import sys, types\n"
+            "sys.modules['orjson'] = types.ModuleType('orjson')\n"
+            "from baldur.utils import serialization as s\n"
+            "assert s.fast_loads(s.fast_dumps({'a': [1, 'b']})) == {'a': [1, 'b']}\n"
+            "assert s.FAST_JSON_AVAILABLE is False\n"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True, timeout=60)
+
+    def test_colliding_key_is_not_replaced_by_an_earlier_key(self):
+        """PYSEC-2026-4403: orjson returned the cached key ``admin`` here."""
+        fast_loads(b'{"admin":true}')
+
+        assert fast_loads(b'{"group:tkim2bobgfja6gmln7n":true}') == {
+            "group:tkim2bobgfja6gmln7n": True
+        }
+
+
+class TestStoredFormatContract:
+    """Bytes match what earlier releases wrote through orjson."""
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            (
+                {"int": 42, "str": "hello", "bool": True, "null": None},
+                b'{"int":42,"str":"hello","bool":true,"null":null}',
+            ),
+            ({"list": [1, 2, 3], "n": {"a": "b"}}, b'{"list":[1,2,3],"n":{"a":"b"}}'),
+            ({"k": "한글 ✓"}, '{"k":"한글 ✓"}'.encode()),
+            ({"large": 2**53, "neg": -1}, b'{"large":9007199254740992,"neg":-1}'),
+            ({"f": 0.1 + 0.2, "z": 0.0}, b'{"f":0.30000000000000004,"z":0.0}'),
+            (
+                {"at": datetime(2026, 1, 15, 10, 30, tzinfo=UTC)},
+                b'{"at":"2026-01-15T10:30:00+00:00"}',
+            ),
+            (
+                {"id": uuid.UUID(int=1)},
+                b'{"id":"00000000-0000-0000-0000-000000000001"}',
+            ),
+            ({"color": _Color.RED}, b'{"color":"red"}'),
+            ({"point": _Point(1)}, b'{"point":{"x":1}}'),
+        ],
     )
-    def test_byte_equivalence_basic_types(self):
-        """Basic types: int, str, bool, null, list, dict."""
-        import orjson
+    def test_fast_dumps_writes_the_same_bytes(self, value, expected):
+        assert fast_dumps(value) == expected
 
-        cases = [
-            {"int": 42, "str": "hello", "bool": True, "null": None},
-            {"list": [1, 2, 3], "nested": {"a": "b"}},
-        ]
-        for case in cases:
-            assert orjson.dumps(case) == self._stdlib_compact(case), (
-                f"Mismatch for: {case}"
-            )
-
-    @pytest.mark.skipif(
-        not FAST_JSON_AVAILABLE,
-        reason="orjson not installed",
-    )
-    def test_byte_equivalence_unicode(self):
-        """Unicode strings must produce identical bytes."""
-        import orjson
-
-        case = {"unicode": "한글 테스트", "emoji": "✓"}
-        assert orjson.dumps(case) == self._stdlib_compact(case)
-
-    @pytest.mark.skipif(
-        not FAST_JSON_AVAILABLE,
-        reason="orjson not installed",
-    )
-    def test_byte_equivalence_nested_structures(self):
-        """Deeply nested structures must match."""
-        import orjson
-
-        case = {"a": {"b": {"c": [1, {"d": True}]}}}
-        assert orjson.dumps(case) == self._stdlib_compact(case)
-
-    @pytest.mark.skipif(
-        not FAST_JSON_AVAILABLE,
-        reason="orjson not installed",
-    )
-    def test_byte_equivalence_large_int(self):
-        """Large integers and edge values must match."""
-        import orjson
-
-        case = {"large": 2**53, "zero": 0, "neg": -1}
-        assert orjson.dumps(case) == self._stdlib_compact(case)
-
-    @pytest.mark.skipif(
-        not FAST_JSON_AVAILABLE,
-        reason="orjson not installed",
-    )
-    def test_byte_equivalence_float_edge_cases(self):
-        """Float edge cases must produce identical bytes (orjson vs stdlib)."""
-        import orjson
-
-        case = {"float_edge": 0.1 + 0.2, "zero": 0.0, "neg": -1.5}
-        assert orjson.dumps(case) == self._stdlib_compact(case)
+    def test_unsupported_type_still_raises_without_a_hook(self):
+        with pytest.raises(TypeError):
+            fast_dumps({"value": object()})
 
     def test_canonical_stdlib_consistency(self):
         """fast_canonical_dumps must match manual stdlib json.dumps with same options."""

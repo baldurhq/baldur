@@ -19,7 +19,6 @@ from enum import Enum
 from typing import Any
 from uuid import UUID
 
-import orjson
 import pytest
 
 from baldur.core.types import (
@@ -142,8 +141,8 @@ class TestIsPrimitiveAnnotationBehavior:
 
 
 class TestPrimitiveJsonDefaultContract:
-    """A context snapshot keeps every whitelisted value as is, so both JSON
-    encoders the DLQ stores use must accept each one through this hook."""
+    """A context snapshot keeps every whitelisted value as is, so the JSON
+    encoder the DLQ stores use must accept each one through this hook."""
 
     def test_every_whitelisted_type_has_a_sample(self):
         assert set(_SAMPLES) == set(ALLOWED_PRIMITIVE_TYPES)
@@ -155,27 +154,6 @@ class TestPrimitiveJsonDefaultContract:
         encoded = json.dumps({"v": value}, default=primitive_json_default)
 
         assert json.loads(encoded).keys() == {"v"}
-
-    @pytest.mark.parametrize(
-        "value", list(_SAMPLES.values()), ids=[t.__name__ for t in _SAMPLES]
-    )
-    def test_orjson_encodes_every_whitelisted_type(self, value):
-        encoded = orjson.dumps({"v": value}, default=primitive_json_default)
-
-        assert orjson.loads(encoded).keys() == {"v"}
-
-    @pytest.mark.parametrize(
-        "value", list(_SAMPLES.values()), ids=[t.__name__ for t in _SAMPLES]
-    )
-    def test_stdlib_json_and_orjson_read_back_the_same_value(self, value):
-        via_stdlib = json.loads(
-            json.dumps({"v": value}, default=primitive_json_default)
-        )
-        via_orjson = orjson.loads(
-            orjson.dumps({"v": value}, default=primitive_json_default)
-        )
-
-        assert via_stdlib == via_orjson
 
     @pytest.mark.parametrize(
         ("value", "expected"),

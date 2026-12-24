@@ -193,7 +193,7 @@ class DLQSettings(BaseSettings):
         description=(
             "Whole-entry zlib compression on the DLQ write path. "
             "Reduces per-entry storage cost ~50-70% by compressing the "
-            "orjson-encoded payload. Magic-byte (0x78) auto-detection on "
+            "JSON-encoded payload. Magic-byte (0x78) auto-detection on "
             "the read path keeps decode lossless across the toggle."
         ),
     )

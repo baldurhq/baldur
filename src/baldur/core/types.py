@@ -74,12 +74,11 @@ def primitive_json_default(value: Any) -> Any:
     A context snapshot keeps every ``ALLOWED_PRIMITIVE_TYPES`` value as is, so
     a store that encodes the snapshot as JSON must accept all of them, or the
     entry carrying one is refused. Enum members encode as their value and
-    temporal values as ISO-8601, the forms orjson writes natively, so a value
-    reads back the same from every store; ``Decimal``, ``UUID``, ``bytes`` and
-    ``timedelta`` encode as ``str(value)``. Any other type still raises
-    ``TypeError``.
+    temporal values as ISO-8601, so a value reads back the same from every
+    store; ``Decimal``, ``UUID``, ``bytes`` and ``timedelta`` encode as
+    ``str(value)``. Any other type still raises ``TypeError``.
 
-    Usable with both ``json.dumps(default=...)`` and ``orjson.dumps(default=...)``.
+    Usable with ``json.dumps(default=...)``.
     """
     if isinstance(value, Enum):
         return value.value

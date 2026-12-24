@@ -92,7 +92,6 @@ The following use weak/library copyleft (LGPL). baldur consumes them as separate
 | opentelemetry-sdk | 1.40.0 | Apache-2.0 | https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-sdk |
 | opentelemetry-semantic-conventions | 0.61b0 | Apache-2.0 | https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-semantic-conventions |
 | opentelemetry-util-http | 0.61b0 | Apache Software License | https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/util/opentelemetry-util-http |
-| orjson | 3.11.7 | Apache Software License; MIT License; Mozilla Public License 2.0 (MPL 2.0) | https://github.com/ijl/orjson/blob/master/CHANGELOG.md |
 | packaging | 26.0 | Apache-2.0 OR BSD-2-Clause | https://packaging.pypa.io/ |
 | prometheus_client | 0.24.1 | Apache-2.0 AND BSD-2-Clause | https://github.com/prometheus/client_python |
 | prompt_toolkit | 3.0.52 | BSD License | https://github.com/prompt-toolkit/python-prompt-toolkit |

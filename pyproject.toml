@@ -121,9 +121,9 @@ openapi = [
     "djangorestframework>=3.14",
     "drf-spectacular>=0.27",
 ]
-fast-json = [
-    "orjson>=3.9.0",
-]
+# Empty since orjson was dropped over unpatched vulnerabilities
+# (PYSEC-2026-4403 to 4406). Kept so existing `baldur[fast-json]` installs resolve.
+fast-json = []
 caching = [
     "cachetools>=5.0.0",
     "pymemcache>=4.0",
@@ -183,7 +183,7 @@ docs = [
 # advertises only OSS extras; users who need K8s/Kafka/AWS/ML integrations
 # should install ``baldur-pro[<extra>]``.
 all = [
-    "baldur[django,django-api,fastapi,flask,celery,arq,prometheus,opentelemetry,fast-json,caching,disk-buffer,crypto,rq,postgres,chaos,export,databases,tenacity,redis,openapi]",
+    "baldur[django,django-api,fastapi,flask,celery,arq,prometheus,opentelemetry,caching,disk-buffer,crypto,rq,postgres,chaos,export,databases,tenacity,redis,openapi]",
 ]
 # Browser-driven admin-console lane (tests/e2e/). Deliberately NOT in [dev]:
 # it needs a ~130 MB Chromium download on top of the wheel, which no other

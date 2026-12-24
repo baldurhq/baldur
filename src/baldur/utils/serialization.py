@@ -1,7 +1,9 @@
-"""Fast JSON serialization utilities.
+"""JSON serialization utilities.
 
-Automatic orjson acceleration with stdlib json fallback.
-Used across WAL, Audit, Kafka, and Redis hot paths.
+Used across WAL, Audit, Kafka, and Redis hot paths. Every function uses the
+stdlib ``json`` module. orjson used to back them when it was installed; it was
+dropped because its unpatched memory-safety and key-confusion vulnerabilities
+(PYSEC-2026-4403 to PYSEC-2026-4406) are reachable from data stored here.
 
 Functions:
     fast_dumps:           Fast serialization → bytes (for file/network I/O)
@@ -21,7 +23,11 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from dataclasses import fields, is_dataclass
+from datetime import date, datetime, time
+from enum import Enum
 from typing import Any
+from uuid import UUID
 
 __all__ = [
     "fast_dumps",
@@ -33,115 +39,89 @@ __all__ = [
     "FAST_JSON_AVAILABLE",
 ]
 
-# orjson availability check
-try:
-    import orjson
+# Kept for callers that read it. No accelerated backend is used any more.
+FAST_JSON_AVAILABLE = False
 
-    def fast_dumps(
-        obj: Any,
-        *,
-        default: Callable[[Any], Any] | None = None,
-    ) -> bytes:
-        """Fast JSON serialization (returns bytes).
 
-        For file/network I/O paths (WAL, Kafka, HTTP).
+def _encode_common_types(value: Any) -> Any:
+    """``default=`` hook used when the caller passes none.
 
-        Args:
-            obj: Object to serialize.
-            default: Fallback serializer for non-standard types (e.g., ``str``).
+    Covers the non-JSON types callers could already store without a hook while
+    orjson was installed, in the same form. Anything else raises ``TypeError``.
+    """
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, (datetime, date, time)):
+        return value.isoformat()
+    if isinstance(value, UUID):
+        return str(value)
+    if is_dataclass(value) and not isinstance(value, type):
+        return {
+            f.name: getattr(value, f.name)
+            for f in fields(value)
+            if not f.name.startswith("_")
+        }
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
 
-        Returns:
-            UTF-8 encoded JSON bytes.
-        """
-        return orjson.dumps(obj, default=default)
 
-    def fast_loads(data: bytes | str) -> Any:
-        """Fast JSON deserialization.
+def fast_dumps(
+    obj: Any,
+    *,
+    default: Callable[[Any], Any] | None = None,
+) -> bytes:
+    """Compact JSON serialization (returns bytes).
 
-        Args:
-            data: JSON bytes or string.
+    For file/network I/O paths (WAL, Kafka, HTTP).
 
-        Returns:
-            Deserialized Python object.
-        """
-        return orjson.loads(data)
+    Args:
+        obj: Object to serialize.
+        default: Serializer for non-standard types (e.g., ``str``). When
+            omitted, enums, dates, times, UUIDs and dataclasses are encoded.
 
-    def fast_dumps_pretty(
-        obj: Any,
-        *,
-        default: Callable[[Any], Any] | None = None,
-    ) -> str:
-        """Pretty-printed JSON for CLI/debug output only.
+    Returns:
+        UTF-8 encoded JSON bytes.
+    """
+    return json.dumps(
+        obj,
+        separators=(",", ":"),
+        default=default or _encode_common_types,
+        ensure_ascii=False,
+    ).encode("utf-8")
 
-        NOT for hot paths.
 
-        Args:
-            obj: Object to serialize.
-            default: Fallback serializer for non-standard types.
+def fast_loads(data: bytes | str) -> Any:
+    """JSON deserialization.
 
-        Returns:
-            Indented JSON string.
-        """
-        return orjson.dumps(obj, option=orjson.OPT_INDENT_2, default=default).decode(
-            "utf-8"
-        )
+    Args:
+        data: JSON bytes or string.
 
-    FAST_JSON_AVAILABLE = True
+    Returns:
+        Deserialized Python object.
+    """
+    if isinstance(data, bytes):
+        data = data.decode("utf-8")
+    return json.loads(data)
 
-except ImportError:
 
-    def fast_dumps(  # type: ignore[misc]
-        obj: Any,
-        *,
-        default: Callable[[Any], Any] | None = None,
-    ) -> bytes:
-        """Standard JSON serialization (returns bytes).
+def fast_dumps_pretty(
+    obj: Any,
+    *,
+    default: Callable[[Any], Any] | None = None,
+) -> str:
+    """Pretty-printed JSON for CLI/debug output only.
 
-        Stdlib fallback when orjson is not installed.
+    NOT for hot paths.
 
-        Args:
-            obj: Object to serialize.
-            default: Fallback serializer for non-standard types.
+    Args:
+        obj: Object to serialize.
+        default: Serializer for non-standard types, as in :func:`fast_dumps`.
 
-        Returns:
-            UTF-8 encoded JSON bytes.
-        """
-        return json.dumps(
-            obj, separators=(",", ":"), default=default, ensure_ascii=False
-        ).encode("utf-8")
-
-    def fast_loads(data: bytes | str) -> Any:  # type: ignore[misc]
-        """Standard JSON deserialization.
-
-        Args:
-            data: JSON bytes or string.
-
-        Returns:
-            Deserialized Python object.
-        """
-        if isinstance(data, bytes):
-            data = data.decode("utf-8")
-        return json.loads(data)
-
-    def fast_dumps_pretty(  # type: ignore[misc]
-        obj: Any,
-        *,
-        default: Callable[[Any], Any] | None = None,
-    ) -> str:
-        """Pretty-printed JSON for CLI/debug output only.
-
-        NOT for hot paths.
-
-        Args:
-            obj: Object to serialize.
-            default: Fallback serializer for non-standard types.
-
-        Returns:
-            Indented JSON string.
-        """
-        return json.dumps(obj, indent=2, default=default, ensure_ascii=False)
-
-    FAST_JSON_AVAILABLE = False
+    Returns:
+        Indented JSON string.
+    """
+    return json.dumps(
+        obj, indent=2, default=default or _encode_common_types, ensure_ascii=False
+    )
 
 
 def fast_dumps_str(
@@ -160,10 +140,7 @@ def fast_dumps_str(
     Returns:
         JSON string.
     """
-    result = fast_dumps(obj, default=default)
-    if isinstance(result, bytes):
-        return result.decode("utf-8")
-    return result
+    return fast_dumps(obj, default=default).decode("utf-8")
 
 
 def fast_dumps_str_compact(
@@ -197,9 +174,8 @@ def fast_canonical_dumps(
     Guarantees: sort_keys + compact separators + ensure_ascii=False + UTF-8.
     For hash chains, Merkle trees, checksums, idempotency keys.
 
-    ALWAYS uses stdlib json.dumps internally — never orjson.
-    This guarantees byte-identical output regardless of orjson version,
-    preventing hash chain / Merkle root invalidation from serializer differences.
+    ALWAYS uses stdlib json.dumps, and never the encoders above: a change to
+    their output must not invalidate stored hash chains or Merkle roots.
 
     NOT for general serialization — sort_keys has ~20% performance cost.
 

@@ -1295,12 +1295,12 @@ class ResilientStorageBackend:
     def set_blob(self, key: str, blob: bytes) -> bool:
         """Store raw bytes verbatim under ``key``, bypassing serialization.
 
-        Unlike :meth:`set` (which orjson-encodes the value), the bytes are
+        Unlike :meth:`set` (which JSON-encodes the value), the bytes are
         written to Redis as-is so the wire payload is exactly the caller's
-        bytes (DLQ stores zlib-compressed orjson blobs this way).
+        bytes (DLQ stores zlib-compressed JSON blobs this way).
 
         In degraded mode, WAL-First with a base64-encoded value: the WAL
-        record is a single orjson document and JSON strings cannot carry
+        record is a single JSON document and JSON strings cannot carry
         raw bytes, so the blob is base64-wrapped on write and decoded by
         :meth:`_replay_set_blob` on replay. The op name ``set_blob`` is
         itself the encoding marker (no separate ``encoding`` field).

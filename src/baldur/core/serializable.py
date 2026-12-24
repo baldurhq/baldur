@@ -1,7 +1,7 @@
 """SerializableMixin — automatic to_dict()/from_dict() for dataclasses.
 
 Provides standard type conversions (Enum, datetime, Decimal, set, frozenset,
-tuple, nested objects) with orjson-compatible output. Designed as the foundation
+tuple, nested objects) with JSON-compatible output. Designed as the foundation
 for eliminating boilerplate serialization across 300+ dataclass models.
 
 Customization hooks:
@@ -83,7 +83,7 @@ class SerializableMixin:
         return self._post_serialize(result)
 
     def _serialize_value(self, value: Any) -> Any:
-        """Recursively serialize a value to orjson-compatible types."""
+        """Recursively serialize a value to JSON-compatible types."""
         if value is None:
             return None
         if isinstance(value, Enum):

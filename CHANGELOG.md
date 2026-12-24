@@ -10,6 +10,12 @@ notes are published separately at <https://baldur.sh/concepts/pro/release-notes/
 
 ## [Unreleased]
 
+### Security
+
+- orjson is no longer used or installed: PYSEC-2026-4403 to 4406 have no patched release.
+- `[fast-json]` is now an empty extra, and `[all]` no longer includes it.
+- Stores and logs use the stdlib `json` module even when orjson is installed.
+
 ## [1.18.0] - 2026-11-15
 
 ### Changed

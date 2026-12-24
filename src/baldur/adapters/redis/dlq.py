@@ -12,7 +12,7 @@ D9: FailedOperationRepository ABC is NOT split. Sub-modules are
     implementation-level composition only.
 
 Storage layout (#502, #538):
-- dlq:entry:{id} → STRING (orjson-encoded entry, optionally zlib-compressed;
+- dlq:entry:{id} → STRING (JSON-encoded entry, optionally zlib-compressed;
   magic-byte 0x78 marks compressed payloads). The id is the
   process-namespaced composite token {pod_id}:{pid}:{run_nonce}:{seq} (538 D2).
 - dlq:pending → Sorted Set (pending queue, score=created_at epoch)
@@ -57,7 +57,7 @@ if TYPE_CHECKING:
 logger = structlog.get_logger()
 
 
-# Magic byte for zlib stream (default-window deflate). orjson output always
+# Magic byte for zlib stream (default-window deflate). JSON output always
 # starts with `{` (0x7b) for dict payloads, so 0x78 is a safe discriminator.
 _ZLIB_MAGIC_BYTE = 0x78
 
@@ -391,7 +391,7 @@ class RedisDLQRepository(
     def _encode_entry(self, data: dict[str, Any]) -> bytes:
         """Encode entry dict to a single Redis STRING value.
 
-        Pipeline (D6): default-drop top-level fields → orjson encode →
+        Pipeline (D6): default-drop top-level fields → JSON encode →
         optional zlib compress when ``entry_payload_compression_enabled``
         is True.
         """
@@ -410,7 +410,7 @@ class RedisDLQRepository(
         """Decode a Redis STRING value back to an entry dict.
 
         Auto-detects zlib compression via the leading magic byte (0x78);
-        orjson's `{` (0x7b) discriminates the uncompressed case. Returns
+        JSON's `{` (0x7b) discriminates the uncompressed case. Returns
         an empty dict when the blob is missing or unparseable so the
         caller can treat the entry as absent.
         """
@@ -454,7 +454,7 @@ class RedisDLQRepository(
 
         Thin delegator to ``ResilientStorageBackend.set_blob``, which owns
         the raw-bytes path: REDIS raw ``set`` (wire payload == our exact
-        bytes, no orjson encoding) and DEGRADED WAL-First with a
+        bytes, no JSON encoding) and DEGRADED WAL-First with a
         base64-wrapped value (so degraded-mode DLQ entries survive a crash
         and replay to Redis on recovery — #470 D5).
         """
